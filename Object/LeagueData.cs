@@ -582,7 +582,7 @@ namespace spikewall.Object
                             case 18:
                             case 19:
                             case 20:
-                                var getShahraSql = Db.GetCommand("SELECT * FROM `sw_chao` WHERE id = '{0}'", Chao.ChaoID.Shahra);
+                                var getShahraSql = Db.GetCommand("SELECT * FROM `sw_chao` WHERE id = '402004'");
                                 var getShahraCommand = new MySqlCommand(getShahraSql, conn);
                                 var getShahraReader = getShahraCommand.ExecuteReader();
 
@@ -608,7 +608,7 @@ namespace spikewall.Object
                     }
                     else if (endlessLeague.leagueId == 20)
                     {
-                        var getShahraSql = Db.GetCommand("SELECT * FROM `sw_chao` WHERE id = '{0}'", Chao.ChaoID.Shahra);
+                        var getShahraSql = Db.GetCommand("SELECT * FROM `sw_chao` WHERE id = '402004'");
                         var getShahraCommand = new MySqlCommand(getShahraSql, conn);
                         var getShahraReader = getShahraCommand.ExecuteReader();
 
@@ -710,7 +710,7 @@ namespace spikewall.Object
                             case 18:
                             case 19:
                             case 20:
-                                var getDarkQueenSql = Db.GetCommand("SELECT * FROM `sw_chao` WHERE id = '{0}'", Chao.ChaoID.DarkQueen);
+                                var getDarkQueenSql = Db.GetCommand("SELECT * FROM `sw_chao` WHERE id = '402026'");
                                 var getDarkQueenCommand = new MySqlCommand(getDarkQueenSql, conn);
                                 var getDarkQueenReader = getDarkQueenCommand.ExecuteReader();
 
@@ -736,7 +736,7 @@ namespace spikewall.Object
                     }
                     else if (quickLeague.leagueId == 20)
                     {
-                        var getDarkQueenSql = Db.GetCommand("SELECT * FROM `sw_chao` WHERE id = '{0}'", Chao.ChaoID.DarkQueen);
+                        var getDarkQueenSql = Db.GetCommand("SELECT * FROM `sw_chao` WHERE id = '402026'");
                         var getDarkQueenCommand = new MySqlCommand(getDarkQueenSql, conn);
                         var getDarkQueenReader = getDarkQueenCommand.ExecuteReader();
 
