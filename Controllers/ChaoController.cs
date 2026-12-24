@@ -132,6 +132,8 @@ namespace spikewall.Controllers
             chaoWheelOptions.chaoRouletteType = (long)ChaoWheelOptions.ChaoRouletteType.Normal;
 
             MileageMapState mileageMapState = new();
+            UserResult userResult = new();
+            var numberChaoSpin = userResult.numChaoRoulette;
 
             ChaoSpinResult chaoSpinResult = new();
             List<ChaoSpinResult> chaoSpinResultList = new List<ChaoSpinResult>();
@@ -175,6 +177,7 @@ namespace spikewall.Controllers
             
             for (int i = 0; i < requestCount; i++)
             {
+                numberChaoSpin++;
                 var wonChaoIndex = chaoSpinResult.ItemWon;
                 var wonRarityID = (ulong)chaoWheelOptions.rarity[wonChaoIndex];
 
