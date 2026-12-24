@@ -661,7 +661,7 @@ namespace spikewall.Controllers
                     if (playerState.highTotalScore < playerState.totalScore)
                     {
                         playerState.highTotalScore = playerState.totalScore;
-                        userResult.totalSumHightScore = (long)playerState.totalScore;
+                        userResult.totalSumHightScore = (long)playerState.highTotalScore;
                     }
                 }
 
