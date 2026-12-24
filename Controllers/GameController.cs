@@ -429,6 +429,7 @@ namespace spikewall.Controllers
             {
                 // Now that we have the user ID, we can retrieve the player state
                 PlayerState playerState = new();
+                UserResult userResult = new();
 
                 var populateStatus = playerState.Populate(conn, clientReq.userId);
                 if (populateStatus != SRStatusCode.Ok)
@@ -459,6 +460,8 @@ namespace spikewall.Controllers
                     playerState.numRings += request.numRings;
                     playerState.numRedRings += request.numRedStarRings;
                     playerState.totalDistance += request.distance;
+                    userResult.numTakeAllRings += (long)request.numRings;
+                    userResult.numTakeAllRedRings += (long)request.numRedStarRings;
                 }
 
                 if (currentTime.ToUnixTimeSeconds() >= quickStartTime && currentTime.ToUnixTimeSeconds() < quickResetTime)
@@ -476,6 +479,7 @@ namespace spikewall.Controllers
                     if (playerState.quickHighTotalScore < playerState.quickTotalScore)
                     {
                         playerState.quickHighTotalScore = playerState.quickTotalScore;
+                        userResult.quickTotalSumHightScore = (long)playerState.quickTotalHighScore;
                     }
                 }
 
@@ -616,6 +620,7 @@ namespace spikewall.Controllers
             {
                 // Now that we have the user ID, we can retrieve the player state
                 PlayerState playerState = new();
+                UserResult userResult = new();
 
                 var populateStatus = playerState.Populate(conn, clientReq.userId);
                 if (populateStatus != SRStatusCode.Ok)
@@ -644,6 +649,8 @@ namespace spikewall.Controllers
                     playerState.numRings += request.numRings;
                     playerState.numRedRings += request.numRedStarRings;
                     playerState.totalDistance += request.distance;
+                    userResult.numTakeAllRings += (long)request.numRings;
+                    userResult.numTakeAllRedRings += (long)request.numRedStarRings;
                 }
 
                 if (currentTime.ToUnixTimeSeconds() >= endlessStartTime && currentTime.ToUnixTimeSeconds() < endlessResetTime)
@@ -661,6 +668,7 @@ namespace spikewall.Controllers
                     if (playerState.highTotalScore < playerState.totalScore)
                     {
                         playerState.highTotalScore = playerState.totalScore;
+                        userResult.totalSumHightScore = (long)playerState.totalScore;
                     }
                 }
 
