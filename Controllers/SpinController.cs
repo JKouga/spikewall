@@ -129,7 +129,7 @@ namespace spikewall.Controllers
                     {
                         userResult.numMaximumJackPotRings = wheelOptions.numJackpotRing;
                     }
-                    userResult.numJackPot++
+                    userResult.numJackPot++;
                     wheelOptions.numJackpotRing = 50_000;  //reset jackpot back to default value
                     wheelOptions.rouletteRank = 0;
                     break;
@@ -168,6 +168,7 @@ namespace spikewall.Controllers
             }
 
             wheelOptions.numRemainingRoulette--;
+            userResult.numItemRoulette++;
 
             // Regenerate item list so the client's item list
             // doesn't become desynced from the roulette rank
