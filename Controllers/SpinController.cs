@@ -71,6 +71,7 @@ namespace spikewall.Controllers
             }
 
             PlayerState playerState = new();
+            UserResult userResult = new();
 
             var populatePlayerStatus = playerState.Populate(conn, clientReq.userId);
             if (populatePlayerStatus != SRStatusCode.Ok)
@@ -124,6 +125,11 @@ namespace spikewall.Controllers
                     break;
                 case (long)ItemID.ItemRouletteRankUp: // JACKPOT
                     playerState.numRings += (ulong)wheelOptions.numJackpotRing;
+                    if (wheelOptions.numJackpotRing > userResult.numMaximumJackPotRings)
+                    {
+                        userResult.numMaximumJackPotRings = wheelOptions.numJackpotRing;
+                    }
+                    userResult.numJackPot++
                     wheelOptions.numJackpotRing = 50_000;  //reset jackpot back to default value
                     wheelOptions.rouletteRank = 0;
                     break;
