@@ -93,17 +93,17 @@ namespace spikewall.Object
             return SRStatusCode.Ok;
         }
 
-        public UserResult()
-        {
-            totalSumHightScore = 0;
-            quickTotalSumHightScore = 0;
-            numTakeAllRings = 0;
-            numTakeAllRedRings = 0;
-            numChaoRoulette = 0;
-            numItemRoulette = 0;
-            numJackPot = 0;
-            numMaximumJackPotRings = 0;
-            numSupport = 0;
-        }
+        //public UserResult()
+        //{
+        //    totalSumHightScore = 0;
+        //    quickTotalSumHightScore = 0;
+        //    numTakeAllRings = 0;
+        //    numTakeAllRedRings = 0;
+        //    numChaoRoulette = 0;
+        //    numItemRoulette = 0;
+        //    numJackPot = 0;
+        //    numMaximumJackPotRings = 0;
+        //    numSupport = 0;
+        //}
     }
 }
