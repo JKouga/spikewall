@@ -85,6 +85,12 @@ namespace spikewall.Controllers
                 return new JsonResult(EncryptedResponse.Generate(iv, populateChaoState));
             }
 
+            var populateUserResult = userResult.Populate(conn, clientReq.userId);
+            if (populateUserResult != SRStatusCode.Ok)
+            {
+                return new JsonResult(EncryptedResponse.Generate(iv, populateUserResult));
+            }
+
             WheelOptions wheelOptions = new();
             wheelOptions.Populate(conn, clientReq.userId, ref chaoState);
 
@@ -192,6 +198,12 @@ namespace spikewall.Controllers
             if (saveWheelStatus != SRStatusCode.Ok)
             {
                 return new JsonResult(EncryptedResponse.Generate(iv, saveWheelStatus));
+            }
+
+            var saveUserResultStatus = userResult.Save(conn, clientReq.userId);
+            if (saveUserResultStatus != SRStatusCode.Ok)
+            {
+                return new JsonResult(EncryptedResponse.Generate(iv, saveUserResultStatus));
             }
 
             CommitWheelSpinResponse commitWheelSpinResponse = new()

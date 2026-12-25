@@ -133,6 +133,12 @@ namespace spikewall.Controllers
 
             MileageMapState mileageMapState = new();
             UserResult userResult = new();
+            var populateUserResult = userResult.Populate(conn, clientReq.userId);
+            if (populateUserResult != SRStatusCode.Ok)
+            {
+                return new JsonResult(EncryptedResponse.Generate(iv, populateUserResult));
+            }
+
             var numberChaoSpin = userResult.numChaoRoulette;
 
             ChaoSpinResult chaoSpinResult = new();
@@ -291,6 +297,12 @@ namespace spikewall.Controllers
             if (saveChaoWheelStatus != SRStatusCode.Ok)
             {
                 return new JsonResult(EncryptedResponse.Generate(iv, saveChaoWheelStatus));
+            }
+
+            var saveUserResultStatus = userResult.Save(conn, clientReq.userId);
+            if (saveUserResultStatus != SRStatusCode.Ok)
+            {
+                return new JsonResult(EncryptedResponse.Generate(iv, saveUserResultStatus));
             }
 
             ChaoWheelSpinResponse chaoWheelSpinResponse = new()
