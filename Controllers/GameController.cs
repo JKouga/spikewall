@@ -437,6 +437,12 @@ namespace spikewall.Controllers
                     return new JsonResult(EncryptedResponse.Generate(iv, populateStatus));
                 }
 
+                var populateResultStatus = userResult.Populate(conn, clientReq.userId);
+                if (populateResultStatus != SRStatusCode.Ok)
+                {
+                    return new JsonResult(EncryptedResponse.Generate(iv, populateResultStatus));
+                }
+
                 request.CheckCheatResult(clientReq.userId);
 
                 WheelOptions wheelOptions = new();
@@ -516,6 +522,7 @@ namespace spikewall.Controllers
                 }
                 wheelOptions.numJackpotRing = currentJackpotValue;
                 wheelOptions.Save(conn, clientReq.userId);
+                userResult.Save(conn, clientReq.userId);
 
                 sbyte charactersInRun = 1;
 
@@ -628,6 +635,12 @@ namespace spikewall.Controllers
                     return new JsonResult(EncryptedResponse.Generate(iv, populateStatus));
                 }
 
+                var populateResultStatus = userResult.Populate(conn, clientReq.userId);
+                if (populateResultStatus != SRStatusCode.Ok)
+                {
+                    return new JsonResult(EncryptedResponse.Generate(iv, populateResultStatus));
+                }
+
                 request.CheckCheatResult(clientReq.userId);
 
                 var leagueResetTimeStatus = LeagueData.GetStartAndEndTimesForEndlessLeague(conn, (long)playerState.rankingLeague, (long)playerState.rankingLeagueGroup, out long endlessStartTime, out long endlessResetTime);
@@ -709,6 +722,7 @@ namespace spikewall.Controllers
                 }
                 wheelOptions.numJackpotRing = currentJackpotValue;
                 wheelOptions.Save(conn, clientReq.userId);
+                userResult.Save(conn, clientReq.userId);
 
                 sbyte charactersInRun = 1;
 
